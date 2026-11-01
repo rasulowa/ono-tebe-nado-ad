@@ -231,7 +231,7 @@ button {
   display: flex;
   flex-direction: column;
   padding-top: 187px;
-  padding-bottom: 60px;
+  padding-bottom: 0px;
 }
 
 .lots h2 {
@@ -328,6 +328,7 @@ button {
 
 .about {
   display: flex;
+  padding-top: 155px;
   padding-left: 71px;
   padding-right: 71px;
   padding-bottom: 100px;
