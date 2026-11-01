@@ -15,7 +15,6 @@ function closeModal() {
   modal.setAttribute("aria-hidden", "true");
 }
 
-openBid.addEventListener("click", openModal);
 closeBid.addEventListener("click", closeModal);
 
 modal.addEventListener("click", (event) => {
