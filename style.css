@@ -333,6 +333,7 @@ button {
   padding-right: 71px;
   padding-bottom: 100px;
   gap: 73px;
+  align-items: flex-start;
 }
 
 .about-logo {
@@ -343,7 +344,8 @@ button {
 }
 
 .about-content {
-  width: 690px; /* Вернул вашу ширину, чтобы слова не переносились */
+  width: 690px;
+  padding-top: 10px;
 }
 
 .about-content h2 {
