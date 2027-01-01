@@ -13,35 +13,43 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Set up GitHub Actions
+      - name: Checkout current repository
         uses: actions/checkout@v4
 
-      - name: Use Node.js 14.x
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 14.x
 
       - name: Check if the repository is private
-        run: exit 1
         if: ${{ github.event.repository.private }}
+        run: |
+          echo "This workflow is configured for a public student repository."
+          exit 1
 
-      - name: Get testing lib
+      - name: Checkout testing library
         uses: actions/checkout@v4
         with:
           repository: Yandex-Practicum/tests-selfmade-project-2-public
           ref: main
           path: tests-selfmade-project-2-public
-          token: ${{ github.token }}
+          # For a public testing repository, GITHUB_TOKEN is enough.
+          # If it is private, add TESTS_REPO_TOKEN in Settings > Secrets and variables > Actions.
+          token: ${{ secrets.TESTS_REPO_TOKEN || github.token }}
 
       - name: Run the tests
         run: bash tests-selfmade-project-2-public/run.sh
 
       - name: Upload layout-compare
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: layout-compare
           path: tests-selfmade-project-2-public/output.jpg
+          if-no-files-found: ignore
 
       - name: Show test results
+        if: always()
         run: bash tests-selfmade-project-2-public/result.sh
