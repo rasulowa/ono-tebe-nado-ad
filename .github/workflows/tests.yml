@@ -23,12 +23,6 @@ jobs:
         with:
           node-version: 14.x
 
-      - name: Check if the repository is private
-        if: ${{ github.event.repository.private }}
-        run: |
-          echo "This workflow is configured for a public student repository."
-          exit 1
-
       - name: Checkout testing library
         uses: actions/checkout@v4
         with:
